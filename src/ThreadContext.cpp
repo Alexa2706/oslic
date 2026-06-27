@@ -8,16 +8,19 @@ time_t ThreadContext::timeSliceRemaining = 0;
 
 ThreadContext* ThreadContext::createThread(Body body, void* arg, void* stackTop) {
     ThreadContext* tcb = (ThreadContext*)MemoryAllocator::getInstance().allocate(sizeof(ThreadContext));
-    if (!tcb) return nullptr;
+    if (!tcb) 
+        return nullptr;
 
     tcb->body = body;
     tcb->arg = arg;
     tcb->state = READY;
     tcb->next = nullptr;
     tcb->sleepTime = 0;
+    tcb->waitCount = 0;
 
     uint64* frame = ((uint64*)stackTop) - 32;
-    for (int i = 0; i < 32; i++) frame[i] = 0;
+    for (int i = 0; i < 32; i++) 
+        frame[i] = 0;
 
     frame[0] = (uint64)&ThreadContext::wrapper;
     frame[1] = (1UL << 5);
@@ -29,7 +32,8 @@ ThreadContext* ThreadContext::createThread(Body body, void* arg, void* stackTop)
 
 ThreadContext* ThreadContext::createKernelThread(Body body, void* arg) {
     void* stackMem = MemoryAllocator::getInstance().allocate(DEFAULT_STACK_SIZE);
-    if (!stackMem) return nullptr;
+    if (!stackMem) 
+        return nullptr;
     void* stackTop = (char*)stackMem + DEFAULT_STACK_SIZE;
 
     ThreadContext* tcb = (ThreadContext*)MemoryAllocator::getInstance().allocate(sizeof(ThreadContext));
@@ -43,9 +47,11 @@ ThreadContext* ThreadContext::createKernelThread(Body body, void* arg) {
     tcb->state = READY;
     tcb->next = nullptr;
     tcb->sleepTime = 0;
+    tcb->waitCount = 0;
 
     uint64* frame = ((uint64*)stackTop) - 32;
-    for (int i = 0; i < 32; i++) frame[i] = 0;
+    for (int i = 0; i < 32; i++) 
+        frame[i] = 0;
 
     frame[0] = (uint64)&ThreadContext::wrapper;
     frame[1] = (1UL << 5) | (1UL << 8);
@@ -66,6 +72,7 @@ ThreadContext* ThreadContext::createMainThread() {
     tcb->state = RUNNING;
     tcb->next = nullptr;
     tcb->sleepTime = 0;
+    tcb->waitCount = 0;
     tcb->stackPointer = 0;
 
     return tcb;

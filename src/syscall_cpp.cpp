@@ -8,10 +8,6 @@ void operator delete(void* ptr) {
     mem_free(ptr);
 }
 
-// void operator delete(void* ptr, size_t) {
-//     mem_free(ptr);
-// }
-
 void Thread::runWrapper(void* arg) {
     Thread* t = (Thread*)arg;
     t->run();

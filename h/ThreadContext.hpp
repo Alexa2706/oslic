@@ -44,6 +44,7 @@ private:
     void* arg;
     State state;
     time_t sleepTime;
+    unsigned waitCount;
 
     static void wrapper();
     static ThreadContext* sleepHead;

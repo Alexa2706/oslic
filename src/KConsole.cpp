@@ -24,7 +24,8 @@ void KConsole::init() {
 }
 
 void KConsole::putc(char c) {
-    if (outCount >= BUFFER_SIZE) return;
+    if (outCount >= BUFFER_SIZE)
+        return;
 
     outputBuffer[outTail] = c;
     outTail = (outTail + 1) % BUFFER_SIZE;

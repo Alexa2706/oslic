@@ -9,12 +9,9 @@ public:
     static KSemaphore* create(unsigned init);
     static void destroy(KSemaphore* sem);
 
-    int wait();
-    int signal();
+    int wait(unsigned n = 1);
+    int signal(unsigned n = 1);
     int close();
-
-    int waitN(unsigned n);
-    int signalN(unsigned n);
 
 private:
     KSemaphore(unsigned init);
