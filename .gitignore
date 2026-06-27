@@ -1,5 +1,8 @@
-kernel.ld
 OS-projekat.md
 registers.md
 .idea
 build
+
+kernel.ld
+kernel
+kernel.asm
